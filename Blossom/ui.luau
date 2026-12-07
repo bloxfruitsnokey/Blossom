@@ -2778,7 +2778,7 @@ function Blossom.new(options)
 		Name = "Window", AnchorPoint = Vec2(0.5, 0.5), Size = Offset(win.Width, win.Height), ZIndex = 10,
 	}, screen)
 	win.Holder = holder
-	win.Scale = new("UIScale", { Scale = 0.97 })
+	win.Scale = new("UIScale", { Scale = 0.6 })
 	local root = new("Frame", { Bg = "Background", Active = true, Size = Dim2(1, 0, 1, 0), Radius = Metrics.WindowRadius, Border = "Outline" }, holder)
 	addShadow(root, "Large")
 	win.Root = root
