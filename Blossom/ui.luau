@@ -37,7 +37,7 @@ local Metrics = {
 	Pad = 10, Gap = 6, SectionGap = 10,
 	Radius = 3, SmallRadius = 2, CardRadius = 4, PillRadius = 5, PopupRadius = 5, FloatRadius = 6, WindowRadius = 6,
 	WindowW = 586, WindowH = 466, MinWindowW = 520, MinWindowH = 380, SidebarW = 141, ContentX = 142, ColumnW = 207,
-	TabW = 160, TabH = 28, TabPitch = 32, CategoryToTab = 25, TabToCategory = 25, FirstCategory = 30, SearchH = 28,
+	TabW = 180, TabH = 28, TabPitch = 32, CategoryToTab = 25, TabToCategory = 25, FirstCategory = 30, SearchH = 28,
 	Row = 16, HeaderH = 24, HeaderDescH = 40,
 	DividerH = 9, SliderH = 33, DropdownH = 47, InputH = 26, ButtonH = 28, ListRowH = 24,
 	ToggleW = 28, ToggleH = 16, ToggleKnob = 10, Knob = 11, PickerKnob = 8, TrackH = 9, TrackY = 24, TrackInset = 5,
@@ -2104,7 +2104,9 @@ function Window:_overControl(point)
 	if self.Search.Open then return true end
 	if self.OpenDropdown and inside(self.OpenDropdown.Panel, point) then return true end
 	if self.ActivePopup and inside(self.ActivePopup.Frame, point) then return true end
-	if inside(self.SearchButton, point) then return true end
+	if self.SearchButton and inside(self.SearchButton, point) then
+    return true
+end
 	for _, handle in self.ResizeHandles do
 		if inside(handle, point) then return true end
 	end
@@ -2429,26 +2431,6 @@ function Window:_buildSearch()
 	overlay.MouseButton1Click:Connect(function() self:CloseSearch() end)
 	search.Sync = sync
 	self.Search = search
-end
-
-function Window:OpenSearch()
-	local search = self.Search
-	if search.Open then return end
-	search.Open = true
-	self:CloseFloating()
-	search.Modal.Position = self:_modalPosition(10)
-	animate(search.Modal, "Position", self:_modalPosition(0), "Smooth")
-	search.Fader:Show()
-	search.Box:CaptureFocus()
-end
-
-function Window:CloseSearch()
-	local search = self.Search
-	if not search.Open then return end
-	search.Open = false
-	search.Box:ReleaseFocus()
-	animate(search.Modal, "Position", self:_modalPosition(7), "Fast")
-	search.Fader:Hide()
 end
 
 function Window:SetVisible(visible)
