@@ -46,9 +46,9 @@ local Metrics = {
 
 local Themes = {
 Blossom = {
-	Background = RGB(30, 12, 12), Tab = RGB(24, 9, 9), Outline = RGB(85, 25, 25), Inline = RGB(45, 17, 17),
-	Text = RGB(245, 235, 230), InactiveText = RGB(150, 115, 110), Accent = RGB(200, 25, 35), Element = RGB(55, 20, 20),
-	Gradient = RGB(150, 35, 35), Shadow = RGB(0, 0, 0), HoveredElement = RGB(80, 28, 28),
+	Background = RGB(22, 8, 10), Tab = RGB(17, 6, 8), Outline = RGB(95, 20, 30), Inline = RGB(34, 10, 14),
+	Text = RGB(245, 235, 238), InactiveText = RGB(155, 110, 120), Accent = RGB(220, 15, 40), Element = RGB(42, 11, 17),
+	Gradient = RGB(175, 15, 35), Shadow = RGB(0, 0, 0), HoveredElement = RGB(75, 14, 25),
 },
 	Frostbite = {
 		Background = RGB(22, 30, 38), Tab = RGB(16, 25, 32), Outline = RGB(42, 58, 72), Inline = RGB(27, 38, 47),
