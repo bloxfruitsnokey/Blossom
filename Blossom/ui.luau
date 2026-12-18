@@ -45,16 +45,11 @@ local Metrics = {
 }
 
 local Themes = {
-	Blossom = {
-		Background = RGB(42, 44, 52), Tab = RGB(48, 50, 58), Outline = RGB(65, 68, 80), Inline = RGB(56, 58, 68),
-		Text = RGB(232, 234, 245), InactiveText = RGB(126, 130, 148), Accent = RGB(113, 159, 226), Element = RGB(54, 57, 68),
-		Gradient = RGB(172, 187, 209), Shadow = RGB(0, 0, 0), HoveredElement = RGB(72, 77, 90),
-	},
-	Afterglow = {
-		Background = RGB(34, 28, 25), Tab = RGB(30, 23, 20), Outline = RGB(60, 46, 38), Inline = RGB(42, 33, 29),
-		Text = RGB(240, 232, 226), InactiveText = RGB(140, 122, 110), Accent = RGB(255, 145, 60), Element = RGB(49, 34, 27),
-		Gradient = RGB(172, 167, 163), Shadow = RGB(0, 0, 0), HoveredElement = RGB(70, 51, 42),
-	},
+Blossom = {
+	Background = RGB(22, 8, 10), Tab = RGB(17, 6, 8), Outline = RGB(95, 20, 30), Inline = RGB(34, 10, 14),
+	Text = RGB(245, 235, 238), InactiveText = RGB(155, 110, 120), Accent = RGB(220, 15, 40), Element = RGB(42, 11, 17),
+	Gradient = RGB(175, 15, 35), Shadow = RGB(0, 0, 0), HoveredElement = RGB(75, 14, 25),
+},
 	Frostbite = {
 		Background = RGB(22, 30, 38), Tab = RGB(16, 25, 32), Outline = RGB(42, 58, 72), Inline = RGB(27, 38, 47),
 		Text = RGB(228, 240, 248), InactiveText = RGB(114, 136, 152), Accent = RGB(86, 219, 255), Element = RGB(28, 39, 52),
@@ -2788,7 +2783,7 @@ function Blossom.new(options)
 
 	local sidebar = new("Frame", { Size = Dim2(0, Metrics.SidebarW, 1, 0) }, root)
 	win.Sidebar = sidebar
-	makeIcon(sidebar, "logo", 20, "Accent", "Background", { Position = Offset(Metrics.Pad * 2, 15) })
+	makeIcon(sidebar, "rbxassetid://135269195038723", 20, "Accent", "Background", { Position = Offset(Metrics.Pad * 2, 15) })
 	label(sidebar, { Text = win.Title, TextSize = 16, Weight = Enum.FontWeight.Bold, X = 51, Y = 11, RowH = 28, W = 85 })
 	win.Indicator = new("Frame", { Bg = "Inline", Size = Offset(Metrics.TabW - 2, Metrics.TabH - 2), Radius = Metrics.PillRadius, Border = "Outline", Visible = false }, sidebar)
 	local searchButton = new("TextButton", {
